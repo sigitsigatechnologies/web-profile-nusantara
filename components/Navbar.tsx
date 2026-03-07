@@ -85,31 +85,51 @@ export default function Navbar() {
                 {/* Mobile Nav Overlay */}
                 <AnimatePresence>
                     {isOpen && (
-                        <motion.div
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            className="absolute top-[calc(100%+1rem)] left-0 w-full bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] border border-white/5 shadow-2xl p-10 flex flex-col gap-8 md:hidden z-50 overflow-hidden"
-                        >
-                            <div className="absolute top-0 right-0 p-20 bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
-                            <div className="flex flex-col gap-6 items-center relative z-10">
-                                {navItems.map((item) => (
-                                    <Link
-                                        key={item.path}
-                                        href={item.path}
-                                        className={`text-2xl font-black tracking-tighter ${pathname === item.path ? 'text-accent' : 'text-slate-400 hover:text-white'}`}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                ))}
-                            </div>
-                            <Link
-                                href="/contact"
-                                className="btn-soft w-full text-center py-5 text-lg relative z-10"
+                        <>
+                            {/* Backdrop */}
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="fixed inset-0 bg-black/60 backdrop-blur-sm md:hidden z-[150]"
+                                onClick={() => setIsOpen(false)}
+                            />
+                            {/* Menu Panel */}
+                            <motion.div
+                                initial={{ opacity: 0, y: -30 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -30 }}
+                                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                className="fixed top-6 left-6 right-6 bg-slate-900/98 backdrop-blur-2xl rounded-[2rem] border border-white/10 shadow-2xl p-10 flex flex-col gap-8 md:hidden z-[200] overflow-hidden"
                             >
-                                Get Started
-                            </Link>
-                        </motion.div>
+                                {/* Close button */}
+                                <button
+                                    className="absolute top-6 right-6 p-2 text-white focus:outline-none"
+                                    onClick={() => setIsOpen(false)}
+                                >
+                                    <X className="w-7 h-7" />
+                                </button>
+
+                                <div className="absolute top-0 right-0 p-20 bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
+                                <div className="flex flex-col gap-6 items-center relative z-10 pt-8">
+                                    {navItems.map((item) => (
+                                        <Link
+                                            key={item.path}
+                                            href={item.path}
+                                            className={`text-2xl font-black tracking-tighter ${pathname === item.path ? 'text-accent' : 'text-slate-400 hover:text-white'}`}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    ))}
+                                </div>
+                                <Link
+                                    href="/contact"
+                                    className="btn-soft w-full text-center py-5 text-lg relative z-10"
+                                >
+                                    Get Started
+                                </Link>
+                            </motion.div>
+                        </>
                     )}
                 </AnimatePresence>
             </div>
