@@ -139,12 +139,12 @@ export default function PortfolioPage() {
 
     const containerVariants = {
         hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+        visible: { opacity: 1, transition: { staggerChildren: 0.05 } }
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.7 } }
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.3 } }
     };
 
     return (
@@ -155,9 +155,9 @@ export default function PortfolioPage() {
 
             <div className="text-center space-y-4 sm:space-y-8">
                 <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.4 }}
                     className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter text-gradient-soft px-4"
                 >
                     Services & <span className="italic text-accent">Portfolio.</span>
@@ -172,28 +172,28 @@ export default function PortfolioPage() {
                 {services.map((service, i) => (
                     <motion.div
                         key={`service-${i}`}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: i * 0.1 }}
-                        className={`bento-card p-6 sm:p-10 flex flex-col gap-4 sm:gap-8 group transition-all relative overflow-hidden ${service.border}`}
+                        transition={{ duration: 0.3 }}
+                        className={`bento-card p-5 sm:p-10 flex flex-col gap-4 sm:gap-8 group transition-colors relative overflow-hidden ${service.border}`}
                     >
                         <div className={`absolute inset-0 bg-gradient-to-br ${service.accent} opacity-50 pointer-events-none`} />
                         <div className="relative z-10">
                             <div className="flex justify-between items-center mb-4 sm:mb-8">
-                                <div className={`p-5 rounded-2xl ${service.iconBg} group-hover:scale-110 transition-transform`}>
+                                <div className={`p-4 sm:p-5 rounded-2xl ${service.iconBg} group-hover:bg-white/10 transition-colors`}>
                                     {service.icon}
                                 </div>
-                                <span className="text-5xl font-black text-white/5 group-hover:text-white/10 transition-colors">0{i + 1}</span>
+                                <span className="text-4xl sm:text-5xl font-black text-white/5 group-hover:text-white/10 transition-colors">0{i + 1}</span>
                             </div>
                             <div className="space-y-2 sm:space-y-4 mb-4 sm:mb-8">
                                 <h3 className="text-xl sm:text-3xl font-black tracking-tighter text-white">{service.title}</h3>
                                 <p className="text-sm sm:text-lg text-slate-400 font-medium leading-relaxed">{service.description}</p>
                             </div>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-4 sm:pt-8 border-t border-white/5">
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 pt-4 sm:pt-8 border-t border-white/5">
                                 {service.items.map((item, j) => (
-                                    <li key={j} className="flex items-center gap-3 font-bold text-[10px] text-slate-300 uppercase tracking-widest">
-                                        <CheckCircle2 className="w-4 h-4 text-accent/70" /> {item}
+                                    <li key={j} className="flex items-center gap-2 sm:gap-3 font-bold text-[10px] text-slate-300 uppercase tracking-widest break-words leading-tight">
+                                        <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-accent/70 flex-shrink-0" /> <span className="flex-1">{item}</span>
                                     </li>
                                 ))}
                             </ul>

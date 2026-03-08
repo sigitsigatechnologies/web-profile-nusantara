@@ -92,14 +92,14 @@ export default function Home() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.05
       }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.3 } }
   };
 
   const TechIcon = ({ name }: { name: string }) => {
@@ -468,13 +468,13 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className={`py-32 px-6 relative overflow-hidden ${sectionStyles.stats.gradient}`}>
+      <section className={`py-16 sm:py-32 px-4 sm:px-6 relative overflow-hidden ${sectionStyles.stats.gradient}`}>
         <div className="bg-blob bg-emerald-600/20 top-1/2 -left-48" style={{ animationDelay: "3s" }} />
 
-        <div className="max-w-7xl mx-auto space-y-20 relative z-10">
-          <div className="text-center space-y-4">
+        <div className="max-w-7xl mx-auto space-y-12 sm:space-y-20 relative z-10">
+          <div className="text-center space-y-3 sm:space-y-4">
             <div className="text-xs font-black text-emerald-400 uppercase tracking-[0.3em]">Track Record</div>
-            <h2 className="text-5xl font-black tracking-tighter text-white">Kepuasan Pelanggan.</h2>
+            <h2 className="text-4xl sm:text-5xl font-black tracking-tighter text-white">Kepuasan Pelanggan.</h2>
           </div>
 
           <motion.div
@@ -488,14 +488,14 @@ export default function Home() {
               <motion.div
                 key={i}
                 variants={itemVariants}
-                className={`bento-card p-12 flex items-center gap-8 hover:border-emerald-500/50 transition-all group ${sectionStyles.stats.card}`}
+                className={`bento-card p-8 sm:p-12 flex items-center gap-6 sm:gap-8 hover:border-emerald-500/50 transition-all group ${sectionStyles.stats.card}`}
               >
-                <div className="p-6 bg-white/8 rounded-2xl text-slate-400 group-hover:text-emerald-400 transition-colors">
+                <div className="p-4 sm:p-6 bg-white/8 rounded-2xl text-slate-400 group-hover:text-emerald-400 transition-colors">
                   {stat.icon}
                 </div>
                 <div>
-                  <div className="text-5xl font-black tracking-tighter text-white">{stat.value}</div>
-                  <div className="text-xs font-black text-slate-500 uppercase tracking-[0.3em] mt-1">{stat.label}</div>
+                  <div className="text-4xl sm:text-5xl font-black tracking-tighter text-white">{stat.value}</div>
+                  <div className="text-[10px] sm:text-xs font-black text-slate-500 uppercase tracking-[0.2em] sm:tracking-[0.3em] mt-1">{stat.label}</div>
                 </div>
               </motion.div>
             ))}
@@ -504,14 +504,14 @@ export default function Home() {
       </section>
 
       {/* Process Section */}
-      <section className={`py-32 px-6 relative overflow-hidden ${sectionStyles.process.gradient}`}>
+      <section className={`py-16 sm:py-32 px-4 sm:px-6 relative overflow-hidden ${sectionStyles.process.gradient}`}>
         <div className="bg-blob bg-orange-500/15 -top-24 -right-24" />
         <div className="bg-blob bg-amber-500/10 bottom-0 -left-24" style={{ animationDelay: "4s" }} />
 
-        <div className="max-w-7xl mx-auto space-y-20 relative z-10">
-          <div className="text-center space-y-4">
+        <div className="max-w-7xl mx-auto space-y-12 sm:space-y-20 relative z-10">
+          <div className="text-center space-y-3 sm:space-y-4">
             <div className="text-xs font-black text-orange-400 uppercase tracking-[0.3em]">Lifecycle</div>
-            <h2 className="text-5xl font-black tracking-tighter text-white leading-[0.9]">Systematic <br />Engineering.</h2>
+            <h2 className="text-4xl sm:text-5xl font-black tracking-tighter text-white leading-[0.9]">Systematic <br />Engineering.</h2>
           </div>
           <motion.div
             variants={containerVariants}
@@ -541,19 +541,19 @@ export default function Home() {
       </section>
 
       {/* Services & Portfolio Section */}
-      <section className={`py-32 px-6 relative overflow-hidden ${sectionStyles.services.gradient}`}>
+      <section className={`py-16 sm:py-32 px-4 sm:px-6 relative overflow-hidden ${sectionStyles.services.gradient}`}>
         <div className="bg-blob bg-violet-600/20 -top-24 -right-24" />
         <div className="bg-blob bg-purple-500/15 bottom-0 -left-24" style={{ animationDelay: "5s" }} />
 
-        <div className="max-w-7xl mx-auto space-y-32 relative z-10">
+        <div className="max-w-7xl mx-auto space-y-24 sm:space-y-32 relative z-10">
           {/* Pricing Section */}
-          <div className="space-y-16">
-            <div className="text-center space-y-4">
+          <div className="space-y-10 sm:space-y-16">
+            <div className="text-center space-y-3 sm:space-y-4">
               <div className="text-xs font-black text-violet-400 uppercase tracking-[0.3em]">Paket Harga</div>
-              <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-white leading-[0.9]">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter text-white leading-[0.9]">
                 Mulai dari <span className="text-violet-400 italic">Rp 2 Juta.</span>
               </h2>
-              <p className="text-xl text-slate-400 max-w-2xl mx-auto font-medium">
+              <p className="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto font-medium">
                 Pilih paket yang sesuai kebutuhan bisnis Anda, dari web personal hingga sistem perkantoran skala enterprise.
               </p>
             </div>
@@ -610,7 +610,7 @@ export default function Home() {
                 <motion.div
                   key={i}
                   variants={itemVariants}
-                  className={`bento-card p-8 flex flex-col gap-6 relative overflow-hidden transition-all ${plan.accent} ${sectionStyles.services.card}`}
+                  className={`bento-card p-6 sm:p-8 flex flex-col gap-5 sm:gap-6 relative overflow-hidden transition-all ${plan.accent} ${sectionStyles.services.card}`}
                 >
                   {plan.badge && (
                     <div className={`absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${plan.badgeClass}`}>
@@ -639,13 +639,13 @@ export default function Home() {
           </div>
 
           {/* Featured Projects Grid */}
-          <div className="space-y-12">
-            <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-              <div className="space-y-4">
+          <div className="space-y-10 sm:space-y-12">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 text-center md:text-left">
+              <div className="space-y-3 sm:space-y-4 w-full md:w-auto">
                 <div className="text-xs font-black text-violet-400 uppercase tracking-[0.3em]">Collection</div>
-                <h2 className="text-5xl font-black tracking-tighter text-white">Project Log.</h2>
+                <h2 className="text-4xl sm:text-5xl font-black tracking-tighter text-white">Project Log.</h2>
               </div>
-              <Link href="/portfolio" className="border border-white/10 p-5 rounded-2xl font-black flex items-center gap-4 group hover:bg-white/8 transition-all text-slate-300">
+              <Link href="/portfolio" className="w-full md:w-auto justify-center border border-white/10 p-4 sm:p-5 rounded-2xl font-black flex items-center gap-4 group hover:bg-white/8 transition-all text-slate-300">
                 Browse All <ArrowRight className="w-6 h-6 group-hover:translate-x-1" />
               </Link>
             </div>
@@ -684,11 +684,11 @@ export default function Home() {
               ].map((project, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className={`bento-card p-10 flex flex-col gap-6 group cursor-pointer transition-all ${project.border} relative overflow-hidden ${sectionStyles.services.card}`}
+                  transition={{ duration: 0.3 }}
+                  className={`bento-card p-6 sm:p-10 flex flex-col gap-5 sm:gap-6 group cursor-pointer transition-colors ${project.border} relative overflow-hidden ${sectionStyles.services.card}`}
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-60 pointer-events-none`} />
                   <div className="relative z-10 flex flex-col gap-5 h-full">
@@ -717,25 +717,25 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className={`py-32 px-6 relative overflow-hidden ${sectionStyles.faq.gradient}`}>
+      <section className={`py-16 sm:py-32 px-4 sm:px-6 relative overflow-hidden ${sectionStyles.faq.gradient}`}>
         <div className="bg-blob bg-sky-500/15 -top-24 -left-24" />
         <div className="bg-blob bg-teal-500/10 bottom-0 -right-24" style={{ animationDelay: "6s" }} />
 
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-3 gap-12 items-start relative z-10">
-          <div className="space-y-6 sticky top-40">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 grid lg:grid-cols-3 gap-10 sm:gap-12 items-start relative z-10">
+          <div className="space-y-4 sm:space-y-6 lg:sticky lg:top-40 text-center lg:text-left text-white">
             <div className="text-xs font-black text-blue-400 uppercase tracking-[0.3em]">Knowledge Base</div>
-            <h2 className="text-5xl font-black tracking-tighter text-white leading-[0.9]">Core <br />Queries.</h2>
-            <p className="text-lg text-slate-400 font-medium">Beberapa hal yang sering ditanyakan oleh partner kami sebelum memulai kolaborasi.</p>
+            <h2 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9]">Core <br className="hidden lg:block" />Queries.</h2>
+            <p className="text-base sm:text-lg text-slate-400 font-medium">Beberapa hal yang sering ditanyakan oleh partner kami sebelum memulai kolaborasi.</p>
           </div>
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-3 sm:space-y-4">
             {faqs.map((faq, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className={`bento-card p-6 md:p-8 cursor-pointer group hover:border-blue-500/50 transition-all shadow-sm ${sectionStyles.faq.card}`}
+                transition={{ duration: 0.3 }}
+                className={`bento-card p-5 sm:p-8 cursor-pointer group hover:border-blue-500/50 transition-colors shadow-sm ${sectionStyles.faq.card}`}
                 onClick={() => setActiveFaq(activeFaq === i ? null : i)}
               >
                 <div className="flex justify-between items-center">
